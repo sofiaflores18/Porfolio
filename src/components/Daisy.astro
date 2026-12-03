@@ -1,0 +1,11 @@
+---
+interface Props { class?: string }
+const { class: className } = Astro.props;
+---
+<svg viewBox="0 0 60 60" class={className} aria-hidden="true" fill="none">
+  <g fill="#fff1cd" stroke="#854236" stroke-width="1.35">
+    {Array.from({ length: 7 }, (_, i) => <ellipse cx="30" cy="15.9" rx="6.8" ry="12.6" transform={`rotate(${i * 360 / 7} 30 30)`} />)}
+  </g>
+  <circle cx="30" cy="30" r="6.4" fill="#dba64d" stroke="#854236" stroke-width="1.35" />
+  <path d="m28 28 1 1m3-1 1 1m-3 3 1 1" stroke="#9f692e" stroke-linecap="round" />
+</svg>

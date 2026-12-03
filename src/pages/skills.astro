@@ -1,0 +1,15 @@
+---
+import Scrapbook from "../layouts/Scrapbook.astro";
+import PageHeading from "../components/PageHeading.astro";
+import { skills } from "../data/skills";
+const colors = ["pink", "olive", "butter", "peach", "butter", "pink"];
+---
+<Scrapbook title="Skills" active="Skills" description="An index of Sofia’s programming languages, robotics tools, machine learning frameworks, and teaching skills.">
+  <PageHeading text="Skills" color="butter" intro="The languages, tools, and practices I use to build, evaluate, and teach. Follow a skill to see it at work." />
+  {skills.map((group, i) => <section class:list={["skill-band", "paper", "band", "wave", colors[i % colors.length]]}>
+    <div class="wrap skill-row">
+      <h2>{group.name}</h2>
+      <ul class="skill-list" role="list">{group.skills.map(skill => <li>{skill.href ? <a href={skill.href}>{skill.name}</a> : skill.name}</li>)}</ul>
+    </div>
+  </section>)}
+</Scrapbook>

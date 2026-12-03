@@ -1,0 +1,7 @@
+---
+interface Props { type: "pink-sprig" | "pink-blossom" | "cream-sprig"; class?: string }
+const { type, class: className } = Astro.props;
+const sizes = { "pink-sprig": [280, 840], "pink-blossom": [368, 460], "cream-sprig": [360, 480] } as const;
+const [width, height] = sizes[type];
+---
+<img src={`/images/botanicals/${type}.webp`} alt="" aria-hidden="true" draggable="false" width={width} height={height} class:list={["botanical", className]} />

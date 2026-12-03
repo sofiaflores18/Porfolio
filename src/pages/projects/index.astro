@@ -1,0 +1,33 @@
+---
+import { getCollection } from "astro:content";
+import Scrapbook from "../../layouts/Scrapbook.astro";
+import PageHeading from "../../components/PageHeading.astro";
+import Flower from "../../components/Flower.astro";
+const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+const mounted = projects.filter(p => p.data.media);
+const index = projects.filter(p => !p.data.media);
+---
+<Scrapbook title="Projects" active="Projects" description="Browse Sofia’s projects in robotics, traffic simulation, trip planning, and machine learning.">
+  <PageHeading text="Projects" color="butter" intro="A selection of hands-on projects where I build, experiment, and turn ideas into working systems." />
+  <section class="mounted-band paper band butter" aria-label="Illustrated projects">
+    <div class="wrap prints-grid">
+      {mounted.map(({ id, data: p }) => <article class="mounted-project">
+        <a href={`/projects/${id}/`} class="print-link" aria-label={`Read about ${p.title}`}>
+          <div class="print-frame paper"><img src={p.media!.src} alt={p.media!.alt} width="540" height="350" /></div>
+          <span class="tape" aria-hidden="true"></span>
+        </a>
+        <h2><a href={`/projects/${id}/`}>{p.title}</a></h2>
+        <p>{p.summary}</p><p class="tool-list">{p.tools.join(" · ")}</p>
+      </article>)}
+    </div>
+  </section>
+  {index.length > 0 && <section class="index-band paper band pink wave" aria-label="More projects">
+    <Flower type="cream-sprig" class="index-flower" />
+    <div class="wrap project-index">
+      {index.map(({ id, data: p }) => <article>
+        <h2><a href={`/projects/${id}/`}>{p.title}</a></h2>
+        <p>{p.summary}</p><p class="tool-list">{p.tools.join(" · ")}</p>
+      </article>)}
+    </div>
+  </section>}
+</Scrapbook>

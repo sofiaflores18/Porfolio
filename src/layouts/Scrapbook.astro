@@ -1,0 +1,48 @@
+---
+import Icon from "../components/Icon.astro";
+import { contacts, resume } from "../data/contact";
+import { about } from "../data/about";
+import "../styles/paper.css";
+
+interface Props { title: string; description: string; active: "About Me" | "Projects" | "Experience" | "Skills" }
+const { title, description, active } = Astro.props;
+const currentPath = Astro.url.pathname.replace(/\/?$/, "/");
+const tabs = [
+  { label: "About Me", href: "/", color: "about" },
+  { label: "Projects", href: "/projects/", color: "projects" },
+  { label: "Experience", href: "/experience/", color: "experience" },
+  { label: "Skills", href: "/skills/", color: "skills" },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffb1c4" />
+    <meta name="description" content={description} />
+    <link rel="icon" href="/flower.svg" type="image/svg+xml" />
+    <title>{title} · {about.name}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="masthead paper">
+      <div class="wrap header-inner">
+        <a class="wordmark" href="/">{about.name}</a>
+        <span class="class-year">UCF CS ’27</span>
+        <nav class="tabs flex items-end" aria-label="Primary">
+          {tabs.map(tab => <a class:list={["tab", `tab-${tab.color}`, { selected: tab.label === active }]} href={tab.href}
+            aria-current={currentPath === tab.href ? "page" : tab.label === active ? "location" : undefined}>{tab.label}</a>)}
+        </nav>
+        <a class="resume-tab flex items-center gap-2" href={resume.href}><Icon name="file" size={17} />Résumé</a>
+      </div>
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer class="paper">
+      <div class="wrap footer-inner">
+        <p><strong>{about.name}</strong><span> · </span>University of Central Florida ’27</p>
+        <nav aria-label="Contact">{contacts.map(({ href, label }) => <a href={href}>{label}</a>)}</nav>
+      </div>
+    </footer>
+  </body>
+</html>

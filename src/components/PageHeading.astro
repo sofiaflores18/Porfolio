@@ -1,0 +1,19 @@
+---
+import Flower from "./Flower.astro";
+interface Props { text: string; intro?: string; color: "pink" | "butter"; back?: boolean }
+const { text, intro, color, back } = Astro.props;
+---
+<header class:list={["page-heading", "paper", "band", color, { "case-heading": back, "taped-heading": !back && text !== "Projects" }]}>
+  <div class="wrap">
+    {back && <a class="back-link" href="/projects/">← Back to projects</a>}
+    <div class="heading-row">
+      <h1>
+        {(!back && text !== "Projects") && <span class="tape heading-tape" aria-hidden="true"></span>}
+        <span>{text}</span>
+        {text === "Projects" && <Flower type="pink-sprig" class="projects-title-sprig" />}
+      </h1>
+      {intro && <p>{intro}</p>}
+    </div>
+  </div>
+  <Flower type={color === "pink" ? "cream-sprig" : "pink-sprig"} class="heading-flower" />
+</header>

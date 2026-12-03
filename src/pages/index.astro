@@ -1,0 +1,62 @@
+---
+import Scrapbook from "../layouts/Scrapbook.astro";
+import Daisy from "../components/Daisy.astro";
+import Flower from "../components/Flower.astro";
+import Icon from "../components/Icon.astro";
+import { about } from "../data/about";
+import { contacts } from "../data/contact";
+---
+<Scrapbook title="About Me" active="About Me" description="Sofia Flores is a UCF computer science student working on machine learning, robotics, and simulation. Explore her projects and experience.">
+  <section class="intro pink paper band">
+    <Flower type="pink-sprig" class="margin-flower intro-left" />
+    <Flower type="pink-sprig" class="margin-flower intro-right" />
+    <div class="wrap intro-grid">
+      <div class="intro-copy">
+        <p class="handwritten greeting">{about.greeting}</p>
+        <div class="name-line">
+          <h1>{about.name}</h1>
+          <Daisy class="title-daisy" />
+          <svg class="name-swash" viewBox="0 0 156 24" aria-hidden="true"><path d="M3 19C43 -8 91 30 133 7m6-3 7-3" fill="none" stroke="#a9554c" stroke-width="2.4" stroke-linecap="round"/></svg>
+        </div>
+        <p class="intro-text">{about.introduction}</p>
+        <div class="hero-actions flex flex-wrap items-center">
+          <a class="button primary" href="/projects/">Explore projects <Icon name="arrow" size={19} /></a>
+          <a class="button secondary" href="/experience/">View experience</a>
+        </div>
+      </div>
+      <div class="portrait-place">
+        <div class="portrait">
+          <figure class="photo-mount paper">
+            <img class="portrait-photo" src={about.portrait} alt={about.portraitAlt} width="248" height="274" fetchpriority="high" />
+            <figcaption class="handwritten">{about.caption}</figcaption>
+          </figure>
+          <span class="tape portrait-tape" aria-hidden="true"></span>
+          <span class="paperclip" aria-hidden="true"></span>
+        </div>
+        <Flower type="pink-blossom" class="portrait-bloom" />
+      </div>
+    </div>
+  </section>
+  <section class="education olive paper band wave">
+    <div class="wrap education-inner">
+      <div class="edu-title"><Flower type="cream-sprig" class="edu-sprig" /><h2>Education</h2></div>
+      <div class="index-card paper">
+        <div class="card-first flex flex-wrap items-baseline justify-between gap-x-4">
+          <h3>{about.school}</h3><span>Expected {about.graduation}</span>
+        </div>
+        <p>{about.degree}</p>
+      </div>
+    </div>
+  </section>
+  <section class="connect peach paper band wave">
+    <Flower type="pink-sprig" class="connect-sprig" />
+    <div class="wrap connect-inner">
+      <h2>Let’s connect</h2>
+      <div class="contact-links">
+        {contacts.map(({href, label, icon}) => <a class="contact-link" href={href}>
+          <Icon name={icon} /><span>{label}</span><Icon name="external" size={15} />
+        </a>)}
+      </div>
+    </div>
+  </section>
+</Scrapbook>
