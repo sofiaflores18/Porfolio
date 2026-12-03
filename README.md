@@ -26,7 +26,7 @@ npm run preview
 | Biography, portrait caption, and education | `src/data/about.ts` |
 | Email, GitHub, LinkedIn, and résumé destination | `src/data/contact.ts` |
 | Downloadable résumé | `public/files/sofia-flores-resume.pdf` |
-| Portrait | `public/images/portrait.webp` |
+| Portrait | `public/images/portrait.JPG` |
 | Roles, dates, descriptions, and role anchors | `src/data/experience.ts` |
 | Skill categories and links to evidence | `src/data/skills.ts` |
 | Project write-ups | `src/content/projects/*.md` |
@@ -39,7 +39,7 @@ A project with `media` appears as a mounted print. The other projects appear in 
 
 ## Personal assets and sources
 
-The portrait is an example cropped from the supplied About mockup. To personalize it, replace `public/images/portrait.webp` with a near-square or slightly vertical photo and update `portraitAlt` in `src/data/about.ts`. The scalloped mount, clip, tape, and flowers are separate elements.
+To change the portrait, place the new photo in `public/images/` and set `portrait` in `src/data/about.ts` to its exact filename under `/images/`, including capitalization. Update `portraitAlt` to describe the new photo.
 
 The local PDF and contact links come from `Sofia_Flores___Resume_2026.pdf`. Dates are optional in the experience data. UCF Web Operations, the simulation research, and the combined teaching assistant / Supplemental Instruction entry currently have no supplied date range. The GRPO, Fast Image Search, and MovieLens write-ups currently have no supplied public repository URL.
 
